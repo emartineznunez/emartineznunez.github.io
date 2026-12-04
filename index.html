@@ -1,8 +1,311 @@
 <!DOCTYPE html>
-<html lang="es">
-<head><meta charset="utf-8"><title>Mi página</title></head>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emilio Martínez-Núñez · Theoretical and Computational Chemistry · USC</title>
+<meta name="description" content="Emilio Martínez-Núñez, Full Professor of Physical Chemistry at the University of Santiago de Compostela. Reaction dynamics, automated reaction discovery and AutoMeKin.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1c2430;
+    --muted: #5b6676;
+    --line: #e3e7ec;
+    --bg: #fbfbf9;
+    --card: #ffffff;
+    --accent: #0f5c6e;
+    --accent-soft: #e6f0f2;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 17px;
+    line-height: 1.65;
+    color: var(--ink);
+    background: var(--bg);
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* Navigation */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(251,251,249,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
+    max-width: 1000px; margin: 0 auto; padding: 14px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .brand { font-weight: 600; color: var(--ink); letter-spacing: -0.01em; }
+  .nav-links { display: flex; gap: 22px; flex-wrap: wrap; }
+  .nav-links a { color: var(--muted); font-size: 15px; font-weight: 500; }
+  .nav-links a:hover { color: var(--accent); text-decoration: none; }
+
+  /* Layout */
+  main { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+  section { padding: 72px 0; border-bottom: 1px solid var(--line); }
+  section:last-of-type { border-bottom: none; }
+  h1, h2, h3 { font-family: "Source Serif 4", Georgia, serif; font-weight: 600; letter-spacing: -0.01em; }
+  h2 { font-size: 30px; margin: 0 0 8px; }
+  h3 { font-size: 20px; margin: 0 0 8px; }
+  .kicker {
+    font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 10px;
+  }
+  .lead { color: var(--muted); max-width: 720px; margin: 0 0 36px; }
+
+  /* Hero */
+  .hero { display: grid; grid-template-columns: 160px 1fr; gap: 40px; align-items: center; padding: 88px 0 72px; }
+  .monogram {
+    width: 160px; height: 160px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), #2b8a9c);
+    color: #fff; display: grid; place-items: center;
+    font-family: "Source Serif 4", Georgia, serif; font-size: 54px; font-weight: 600;
+  }
+  .hero h1 { font-size: 44px; line-height: 1.15; margin: 0 0 6px; }
+  .hero .role { font-size: 19px; color: var(--muted); margin: 0 0 18px; }
+  .hero p { margin: 0 0 14px; max-width: 680px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .pill {
+    display: inline-block; padding: 7px 14px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--card);
+    font-size: 14px; font-weight: 500; color: var(--ink);
+  }
+  .pill:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+
+  /* Cards */
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 26px;
+  }
+  .card p { margin: 0; color: var(--muted); font-size: 16px; }
+
+  /* AutoMeKin */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 8px 0 32px; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 24px; }
+  .step .num {
+    width: 32px; height: 32px; border-radius: 50%; background: var(--accent-soft); color: var(--accent);
+    display: grid; place-items: center; font-weight: 600; font-size: 15px; margin-bottom: 12px;
+  }
+  .step p { margin: 0; color: var(--muted); font-size: 16px; }
+  .note {
+    background: var(--accent-soft); border-radius: 12px; padding: 22px 26px; margin-bottom: 28px;
+  }
+  .note p { margin: 0; }
+  .refs { padding-left: 20px; margin: 0; }
+  .refs li { margin-bottom: 8px; color: var(--muted); font-size: 16px; }
+  .refs em { color: var(--ink); font-style: normal; font-weight: 500; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .btn {
+    display: inline-block; padding: 11px 20px; border-radius: 8px; font-weight: 600; font-size: 15px;
+    background: var(--accent); color: #fff;
+  }
+  .btn.secondary { background: var(--card); color: var(--accent); border: 1px solid var(--accent); }
+  .btn:hover { text-decoration: none; opacity: 0.9; }
+
+  /* Teaching */
+  .courses { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+  .courses ul { list-style: none; padding: 0; margin: 0; }
+  .courses li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .courses li span { display: block; font-size: 14px; color: var(--muted); }
+
+  /* Contact */
+  .contact { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .contact .card p { color: var(--ink); }
+  .label { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+
+  footer { text-align: center; color: var(--muted); font-size: 14px; padding: 36px 24px 48px; }
+
+  @media (max-width: 760px) {
+    body { font-size: 16px; }
+    .hero { grid-template-columns: 1fr; gap: 24px; padding-top: 56px; }
+    .monogram { width: 110px; height: 110px; font-size: 38px; }
+    .hero h1 { font-size: 34px; }
+    .grid, .steps, .courses, .contact { grid-template-columns: 1fr; }
+    .nav-links { gap: 14px; }
+    .brand { display: none; }
+  }
+</style>
+</head>
 <body>
-  <h1>Hola</h1>
-  <p>Catedrático de Química Física, USC.</p>
+
+<nav>
+  <div class="nav-inner">
+    <a class="brand" href="#about">E. Martínez-Núñez</a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#research">Research</a>
+      <a href="#automekin">AutoMeKin</a>
+      <a href="#teaching">Teaching</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+  <!-- ABOUT -->
+  <section id="about" class="hero">
+    <div class="monogram" aria-hidden="true">EM</div>
+    <div>
+      <h1>Emilio Martínez-Núñez</h1>
+      <p class="role">Full Professor of Physical Chemistry · University of Santiago de Compostela</p>
+      <p>
+        I am a theoretical chemist working on the development of computational models to study chemical reactions.
+        My work combines chemical dynamics simulations, statistical rate theories and, more recently, machine learning,
+        with the aim of discovering reaction mechanisms automatically and predicting their kinetics under realistic conditions.
+      </p>
+      <p>
+        I received my BSc (1994) and PhD (1999) in Chemistry from the University of Santiago de Compostela (USC).
+        After research stays in Coimbra, Pisa, Leeds and Texas Tech, I was a <em>Ramón y Cajal</em> researcher (2001–2006),
+        became Associate Professor at USC in 2007 and Full Professor in 2023. I have also been a Visiting Professor at the
+        University of Leeds (2013) and the Université de Lille (2018).
+      </p>
+      <div class="pills">
+        <a class="pill" href="https://github.com/emartineznunez" target="_blank" rel="noopener">GitHub</a>
+        <a class="pill" href="https://orcid.org/0000-0001-6221-4977" target="_blank" rel="noopener">ORCID</a>
+        <a class="pill" href="https://investigacion.usc.es/investigadores/59588/detalle?lang=en" target="_blank" rel="noopener">USC research profile</a>
+        <a class="pill" href="mailto:emilio.nunez@usc.es">emilio.nunez@usc.es</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESEARCH -->
+  <section id="research">
+    <div class="kicker">Research</div>
+    <h2>Research lines</h2>
+    <p class="lead">
+      I work in the Theoretical and Computational Chemistry group of the Department of Physical Chemistry at USC,
+      with a broad network of national and international collaborators.
+    </p>
+    <div class="grid">
+      <div class="card">
+        <h3>Automated reaction discovery</h3>
+        <p>Algorithms that explore potential energy surfaces without prior chemical intuition, locating transition states and
+        building complete reaction networks, together with kinetic simulations at the conditions of interest.</p>
+      </div>
+      <div class="card">
+        <h3>Machine learning for chemical reactivity</h3>
+        <p>Integration of machine-learning interatomic potentials and foundation models into automated exploration workflows,
+        and ML corrections to improve the accuracy of fast electronic-structure methods.</p>
+      </div>
+      <div class="card">
+        <h3>Reaction dynamics</h3>
+        <p>Classical trajectory and statistical rate theory simulations of gas-phase reactions, unimolecular decomposition,
+        photodissociation, and non-adiabatic and accelerated dynamics.</p>
+      </div>
+      <div class="card">
+        <h3>Gas–surface processes and astrochemistry</h3>
+        <p>Energy transfer and reactivity at gas–surface interfaces, and the chemistry of molecules relevant to
+        astrophysical and interstellar environments.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUTOMEKIN -->
+  <section id="automekin">
+    <div class="kicker">Software</div>
+    <h2>AutoMeKin</h2>
+    <p class="lead">
+      <strong>AutoMeKin</strong> (Automated Mechanisms and Kinetics) is an open-source program to discover chemical reaction
+      mechanisms and simulate their kinetics. It was originally designed to find transition states from reactive molecular
+      dynamics simulations and has grown into a complete automated workflow.
+    </p>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h3>Exploration</h3>
+        <p>Reaction mechanisms are explored with reactive molecular dynamics simulations or chemical-knowledge-based algorithms.</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h3>Reaction network</h3>
+        <p>Graph theory algorithms connect minima and transition states to build the reaction network.</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h3>Kinetics</h3>
+        <p>Kinetic simulations predict which channels dominate under the conditions of interest.</p>
+      </div>
+    </div>
+    <div class="note">
+      <p><strong>Current developments.</strong> Machine-learning interatomic potentials (such as UMA and MACE) are being
+      integrated both in the low-level exploration and in the refinement stages, providing near-DFT accuracy at a
+      fraction of the cost.</p>
+    </div>
+    <h3>Key references</h3>
+    <ul class="refs">
+      <li><em>AutoMeKin2021: An open-source program for automated reaction discovery.</em> J. Comput. Chem. 42, 2036–2048 (2021).</li>
+      <li><em>tsscds2018: A code for automated discovery of chemical reaction mechanisms and solving the kinetics.</em> J. Comput. Chem. 39, 1922–1930 (2018).</li>
+      <li><em>An automated method to find transition states using chemical dynamics simulations.</em> J. Comput. Chem. (2015).</li>
+    </ul>
+    <div class="buttons">
+      <a class="btn" href="https://github.com/emartineznunez/AutoMeKin" target="_blank" rel="noopener">AutoMeKin on GitHub</a>
+      <a class="btn secondary" href="https://emartineznunez.github.io/AutoMeKin/" target="_blank" rel="noopener">Documentation</a>
+    </div>
+  </section>
+
+  <!-- TEACHING -->
+  <section id="teaching">
+    <div class="kicker">Teaching</div>
+    <h2>Teaching</h2>
+    <p class="lead">
+      I teach physical chemistry at undergraduate and master's level at USC. I am particularly interested in
+      interactive, computational approaches to teaching, using Python and Jupyter notebooks to help students
+      explore thermodynamics and kinetics.
+    </p>
+    <div class="courses">
+      <div>
+        <h3>Undergraduate</h3>
+        <ul>
+          <li>Chemical Thermodynamics<span>Bachelor of Chemistry · Double degree in Chemistry and Biology</span></li>
+          <li>Statistical Thermodynamics and Transport Phenomena<span>Bachelor of Chemistry</span></li>
+          <li>Applied Physics and Physical Chemistry I<span>Bachelor of Pharmacy</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Master's</h3>
+        <ul>
+          <li>Dynamics of Chemical Reactions<span>Master in Theoretical Chemistry and Computational Modelling</span></li>
+          <li>Materials Characterization and Bio-interfaces<span>Master in Chemical Research and Industrial Chemistry</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="kicker">Contact</div>
+    <h2>Get in touch</h2>
+    <p class="lead">Prospective PhD students and postdocs interested in reaction dynamics, automated reaction discovery
+    or machine learning for chemistry are welcome to contact me.</p>
+    <div class="contact">
+      <div class="card">
+        <div class="label">Email</div>
+        <p><a href="mailto:emilio.nunez@usc.es">emilio.nunez@usc.es</a></p>
+      </div>
+      <div class="card">
+        <div class="label">Address</div>
+        <p>Department of Physical Chemistry<br>
+        Faculty of Chemistry<br>
+        University of Santiago de Compostela<br>
+        Campus Vida, 15782 Santiago de Compostela, Spain</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  © <span id="year">2026</span> Emilio Martínez-Núñez · University of Santiago de Compostela
+</footer>
+
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>
