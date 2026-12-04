@@ -372,3 +372,32 @@ a.card:hover { color: var(--ink); }
 @media (max-width: 720px) {
   .art-card > h3, .art-card > p, .art-card > .tags { margin-left: 24px; margin-right: 24px; }
 }
+
+/* ---------- Publications ---------- */
+.pub {
+  display: grid; grid-template-columns: 400px 1fr; gap: 40px; align-items: center;
+  padding: 40px 0; border-bottom: 1px solid var(--panel-border);
+}
+.pub:first-child { padding-top: 0; }
+.pub-art {
+  display: block; aspect-ratio: 2 / 1; border-radius: 16px; overflow: hidden;
+  border: 1px solid var(--panel-border); transition: border-color 0.3s, transform 0.3s;
+}
+.pub-art:hover { border-color: rgba(56,189,248,0.45); transform: translateY(-4px); }
+.pub-art svg { width: 100%; height: 100%; display: block; }
+.pub-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 12px; }
+.pub-tag {
+  font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--teal); padding: 4px 12px; border-radius: 999px; border: 1px solid rgba(45,212,191,0.35);
+}
+.pub-journal { font-size: 14px; color: var(--muted); font-style: italic; }
+.pub h3 { font-size: 23px; margin-bottom: 10px; }
+.pub h3 a { color: var(--ink); }
+.pub h3 a:hover { color: var(--cyan); }
+.pub-authors { font-size: 14.5px; color: var(--muted); margin: 0 0 12px; }
+.pub-authors b { color: var(--ink); font-weight: 600; }
+.pub-desc { font-size: 16px; color: var(--muted); margin: 0 0 14px; }
+.pub-link { font-weight: 600; font-size: 15px; }
+@media (max-width: 960px) {
+  .pub { grid-template-columns: 1fr; gap: 22px; }
+}
