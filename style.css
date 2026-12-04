@@ -363,3 +363,17 @@ a.card:hover { color: var(--ink); }
   .hero { padding-top: 110px; }
   .scroll-hint { display: none; }
 }
+
+/* ---------- Research illustrations ---------- */
+.art-card { padding: 0; }
+.art-card > h3, .art-card > p, .art-card > .tags { margin-left: 34px; margin-right: 34px; }
+.art-card > .tags { margin-bottom: 34px; }
+.art-card > h3 { margin-top: 28px; }
+.art {
+  aspect-ratio: 2 / 1; overflow: hidden; border-bottom: 1px solid var(--panel-border);
+}
+.card-art { width: 100%; height: 100%; display: block; transition: transform 0.6s ease; }
+.art-card:hover .card-art { transform: scale(1.04); }
+@media (max-width: 720px) {
+  .art-card > h3, .art-card > p, .art-card > .tags { margin-left: 24px; margin-right: 24px; }
+}
