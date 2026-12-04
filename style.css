@@ -115,19 +115,15 @@ h1, h2, h3 {
 .hero .subtitle strong { color: var(--ink); font-weight: 600; }
 
 .portrait-wrap { position: relative; justify-self: center; }
-.portrait-wrap::before {
-  content: ""; position: absolute; inset: -14px; border-radius: 50%;
-  background: conic-gradient(from 0deg, #2dd4bf, #38bdf8, #a78bfa, #fbbf24, #2dd4bf);
-  animation: spin 14s linear infinite; filter: blur(2px); opacity: 0.85;
-}
 .portrait-wrap::after {
-  content: ""; position: absolute; inset: -60px; border-radius: 50%; z-index: -1;
-  background: radial-gradient(circle, rgba(56,189,248,0.35), transparent 65%);
+  content: ""; position: absolute; inset: -50px; border-radius: 50%; z-index: -1;
+  background: radial-gradient(circle, rgba(56,189,248,0.18), transparent 65%);
 }
 .portrait {
   position: relative; width: 340px; height: 340px; border-radius: 50%;
   object-fit: cover; object-position: center 30%;
-  border: 6px solid var(--bg);
+  border: 3px solid rgba(255,255,255,0.14);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.45);
 }
 @keyframes spin { to { transform: rotate(360deg); } }
 
@@ -335,7 +331,6 @@ a.card:hover { color: var(--ink); }
 .d1 { transition-delay: 0.1s; } .d2 { transition-delay: 0.2s; } .d3 { transition-delay: 0.3s; } .d4 { transition-delay: 0.4s; }
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
-  .portrait-wrap::before { animation: none; }
 }
 
 /* ---------- Responsive ---------- */
