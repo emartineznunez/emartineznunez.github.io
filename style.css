@@ -473,3 +473,26 @@ a.news-item:hover .news-arrow { color: var(--cyan); transform: translate(3px, -3
   .fa-diagram-panel svg { min-width: 680px; }
   .fa-props b { font-size: 16px; }
 }
+
+/* ---------- Language switch ---------- */
+.nav-inner { gap: 16px; }
+.lang-switch { display: flex; gap: 2px; padding: 3px; border: 1px solid var(--panel-border); border-radius: 999px; }
+.lang-switch a {
+  font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: var(--muted);
+  padding: 4px 9px; border-radius: 999px;
+}
+.lang-switch a:hover { color: var(--ink); }
+.lang-switch a.active { background: rgba(255,255,255,0.10); color: var(--ink); }
+.nav-links { margin-left: auto; }
+@media (max-width: 720px) {
+  .nav-links { margin-left: 0; }
+  .lang-switch { margin-left: auto; }
+}
+.brand { white-space: nowrap; }
+@media (max-width: 720px) {
+  #network { opacity: 0.45; }
+  .brand { font-size: 15px; }
+}
+@media (max-width: 420px) {
+  .brand { font-size: 0; gap: 0; }
+}

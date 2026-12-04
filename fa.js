@@ -7,18 +7,57 @@
   if (!D) return;
   const S = D.species;
 
-  const INFO = {
-    MIN1: { name: 'trans-HCOOH', desc: 'Global minimum: trans (Z) formic acid.' },
-    MIN2: { name: 'cis-HCOOH', desc: 'cis (E) conformer of formic acid.' },
-    MIN3: { name: 'HOCOH', desc: 'Dihydroxycarbene, most stable conformer.' },
-    MIN4: { name: 'HOCOH', desc: 'Dihydroxycarbene, higher-energy conformer.' },
-    TS1: { name: 'OH torsion', desc: 'trans ⇌ cis isomerization of formic acid.' },
-    TS2: { name: 'OH torsion', desc: 'Conformational change in dihydroxycarbene.' },
-    TS3: { name: 'H transfer', desc: 'Degenerate hydrogen shift between the two oxygens.' },
-    TS4: { name: 'Dehydration', desc: 'Formic acid → CO + H₂O. The dominant channel.' },
-    TS5: { name: '1,2-H shift', desc: 'H migrates from C to O, forming dihydroxycarbene.' },
-    PR1: { name: 'CO + H₂O', desc: 'Dehydration products.' },
+  const LANG = (document.documentElement.lang || 'en').slice(0, 2);
+  const I18N = {
+    en: {
+      MIN1: ['trans-HCOOH', 'Global minimum: trans (Z) formic acid.'],
+      MIN2: ['cis-HCOOH', 'cis (E) conformer of formic acid.'],
+      MIN3: ['HOCOH', 'Dihydroxycarbene, most stable conformer.'],
+      MIN4: ['HOCOH', 'Dihydroxycarbene, higher-energy conformer.'],
+      TS1: ['OH torsion', 'trans ⇌ cis isomerization of formic acid.'],
+      TS2: ['OH torsion', 'Conformational change in dihydroxycarbene.'],
+      TS3: ['H transfer', 'Degenerate hydrogen shift between the two oxygens.'],
+      TS4: ['Dehydration', 'Formic acid → CO + H₂O. The dominant channel.'],
+      TS5: ['1,2-H shift', 'H migrates from C to O, forming dihydroxycarbene.'],
+      PR1: ['CO + H₂O', 'Dehydration products.'],
+      products: 'Products', imag: 'Imaginary freq.', lowest: 'Lowest freq.', freq: 'Frequency',
+      mTS: 'Animating the imaginary mode: the reaction coordinate', mMIN: 'Animating the lowest-frequency vibration',
+      mPR: 'Separated products', energy: 'Energy (kcal/mol)', time: 'Time (ps)', pop: 'Population',
+    },
+    es: {
+      MIN1: ['trans-HCOOH', 'Mínimo global: ácido fórmico trans (Z).'],
+      MIN2: ['cis-HCOOH', 'Confórmero cis (E) del ácido fórmico.'],
+      MIN3: ['HOCOH', 'Dihidroxicarbeno, confórmero más estable.'],
+      MIN4: ['HOCOH', 'Dihidroxicarbeno, confórmero de mayor energía.'],
+      TS1: ['Torsión del OH', 'Isomerización trans ⇌ cis del ácido fórmico.'],
+      TS2: ['Torsión del OH', 'Cambio conformacional del dihidroxicarbeno.'],
+      TS3: ['Transferencia de H', 'Desplazamiento degenerado de un hidrógeno entre los dos oxígenos.'],
+      TS4: ['Deshidratación', 'Ácido fórmico → CO + H₂O. El canal dominante.'],
+      TS5: ['Desplazamiento 1,2 de H', 'El H migra del C al O y se forma el dihidroxicarbeno.'],
+      PR1: ['CO + H₂O', 'Productos de la deshidratación.'],
+      products: 'Productos', imag: 'Frec. imaginaria', lowest: 'Frec. más baja', freq: 'Frecuencia',
+      mTS: 'Animando el modo imaginario: la coordenada de reacción', mMIN: 'Animando la vibración de menor frecuencia',
+      mPR: 'Productos separados', energy: 'Energía (kcal/mol)', time: 'Tiempo (ps)', pop: 'Población',
+    },
+    gl: {
+      MIN1: ['trans-HCOOH', 'Mínimo global: ácido fórmico trans (Z).'],
+      MIN2: ['cis-HCOOH', 'Confórmero cis (E) do ácido fórmico.'],
+      MIN3: ['HOCOH', 'Dihidroxicarbeno, confórmero máis estable.'],
+      MIN4: ['HOCOH', 'Dihidroxicarbeno, confórmero de maior enerxía.'],
+      TS1: ['Torsión do OH', 'Isomerización trans ⇌ cis do ácido fórmico.'],
+      TS2: ['Torsión do OH', 'Cambio conformacional do dihidroxicarbeno.'],
+      TS3: ['Transferencia de H', 'Desprazamento dexenerado dun hidróxeno entre os dous osíxenos.'],
+      TS4: ['Deshidratación', 'Ácido fórmico → CO + H₂O. A canle dominante.'],
+      TS5: ['Desprazamento 1,2 de H', 'O H migra do C ao O e fórmase o dihidroxicarbeno.'],
+      PR1: ['CO + H₂O', 'Produtos da deshidratación.'],
+      products: 'Produtos', imag: 'Frec. imaxinaria', lowest: 'Frec. máis baixa', freq: 'Frecuencia',
+      mTS: 'Animando o modo imaxinario: a coordenada de reacción', mMIN: 'Animando a vibración de menor frecuencia',
+      mPR: 'Produtos separados', energy: 'Enerxía (kcal/mol)', time: 'Tempo (ps)', pop: 'Poboación',
+    },
   };
+  const L = I18N[LANG] || I18N.en;
+  const INFO = {};
+  for (const k of ['MIN1', 'MIN2', 'MIN3', 'MIN4', 'TS1', 'TS2', 'TS3', 'TS4', 'TS5', 'PR1']) INFO[k] = { name: L[k][0], desc: L[k][1] };
 
   // Layout of the energy diagram (x slot for each species)
   const SLOT = { PR1: 0, TS4: 1, MIN1: 2, TS1: 3, MIN2: 4, TS5: 5, MIN4: 6, TS2: 7, MIN3: 8, TS3: 2 };
@@ -49,7 +88,7 @@
     t.textContent = e;
   }
   const yl = el('text', { x: 16, y: H / 2, class: 'fa-tick', transform: `rotate(-90 16 ${H / 2})`, 'text-anchor': 'middle' });
-  yl.textContent = 'Energy (kcal/mol)';
+  yl.textContent = L.energy;
 
   // connections
   const linkEls = [];
@@ -100,17 +139,16 @@
     for (const n in levelEls) levelEls[n].classList.toggle('active', n === k);
     for (const L of linkEls) L.line.classList.toggle('active', L.a === k || L.b === k);
     const s = S[k], inf = INFO[k];
-    document.getElementById('fa-name').textContent = (k === 'PR1' ? 'Products' : k) + ' · ' + inf.name;
+    document.getElementById('fa-name').textContent = (k === 'PR1' ? L.products : k) + ' · ' + inf.name;
     document.getElementById('fa-desc').textContent = inf.desc;
     document.getElementById('fa-E').textContent = s.E.toFixed(1) + ' kcal/mol';
     const fr = document.getElementById('fa-freq');
     const fl = document.getElementById('fa-freq-l');
-    if (s.kind === 'ts') { fl.textContent = 'Imaginary freq.'; fr.textContent = Math.abs(s.freq[0]).toFixed(0) + 'i cm⁻¹'; }
-    else if (s.freq) { fl.textContent = 'Lowest freq.'; fr.textContent = s.freq[0].toFixed(0) + ' cm⁻¹'; }
-    else { fl.textContent = 'Frequency'; fr.textContent = '—'; }
+    if (s.kind === 'ts') { fl.textContent = L.imag; fr.textContent = Math.abs(s.freq[0]).toFixed(0) + 'i cm⁻¹'; }
+    else if (s.freq) { fl.textContent = L.lowest; fr.textContent = s.freq[0].toFixed(0) + ' cm⁻¹'; }
+    else { fl.textContent = L.freq; fr.textContent = '—'; }
     document.getElementById('fa-mode').textContent =
-      s.kind === 'ts' ? 'Animating the imaginary mode: the reaction coordinate'
-        : s.kind === 'min' ? 'Animating the lowest-frequency vibration' : 'Separated products';
+      s.kind === 'ts' ? L.mTS : s.kind === 'min' ? L.mMIN : L.mPR;
     // centre and scale
     const at = s.atoms;
     center = [0, 1, 2].map((i) => at.reduce((a, r) => a + r[i + 1], 0) / at.length);
@@ -198,8 +236,8 @@
       kel('line', { x1: L, y1: ly(f), x2: KW - R, y2: ly(f), class: 'fa-grid' });
       const t = kel('text', { x: L - 8, y: ly(f) + 4, 'text-anchor': 'end', class: 'fa-tick' }); t.textContent = f;
     }
-    const xt = kel('text', { x: (KW + L) / 2, y: KH - 6, 'text-anchor': 'middle', class: 'fa-tick' }); xt.textContent = 'Time (ps)';
-    const yt = kel('text', { x: 12, y: (KH - B) / 2, transform: `rotate(-90 12 ${(KH - B) / 2})`, 'text-anchor': 'middle', class: 'fa-tick' }); yt.textContent = 'Population';
+    const xt = kel('text', { x: (KW + L) / 2, y: KH - 6, 'text-anchor': 'middle', class: 'fa-tick' }); xt.textContent = L.time;
+    const yt = kel('text', { x: 12, y: (KH - B) / 2, transform: `rotate(-90 12 ${(KH - B) / 2})`, 'text-anchor': 'middle', class: 'fa-tick' }); yt.textContent = L.pop;
     const series = [[1, '#2dd4bf'], [2, '#a78bfa'], [3, '#fbbf24']];
     const paths = [];
     for (const [col, color] of series) {
