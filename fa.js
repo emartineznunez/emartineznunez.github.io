@@ -91,7 +91,7 @@
   const cv = document.getElementById('fa-mol');
   const ctx = cv.getContext('2d');
   const RAD = { H: 0.31, C: 0.76, O: 0.66 };
-  const COL = { H: ['#ffffff', '#9aa6bb'], C: ['#94a3b8', '#334155'], O: ['#fca5a5', '#b91c1c'] };
+  const COL = { H: ['#e5e7eb'], C: ['#64748b'], O: ['#ef4444'] };
   const SIZE = { H: 0.26, C: 0.42, O: 0.40 };
   let cur = null, center = [0, 0, 0], amp = 0, scale = 60;
 
@@ -172,9 +172,8 @@
     // atoms (back to front)
     for (const p of [...pts].sort((a, b) => a.z - b.z)) {
       const [x, y] = P(p), r = SIZE[p.el] * scale;
-      const g = ctx.createRadialGradient(x - r * 0.35, y - r * 0.35, r * 0.1, x, y, r);
-      g.addColorStop(0, COL[p.el][0]); g.addColorStop(1, COL[p.el][1]);
-      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = COL[p.el][0]; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = 'rgba(0,0,0,0.35)'; ctx.lineWidth = 0.04 * scale; ctx.stroke();
     }
   }
 
