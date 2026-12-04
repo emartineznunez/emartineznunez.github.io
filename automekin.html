@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AutoMeKin · Emilio Martínez-Núñez</title>
+<meta name="description" content="AutoMeKin (Automated Mechanisms and Kinetics): open-source software to discover reaction mechanisms and simulate their kinetics.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='40' fill='%2338bdf8'/></svg>">
+</head>
+<body>
+<div class="glow"></div>
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><span class="brand-dot"></span>E. Martínez-Núñez</a>
+    <button class="nav-toggle" aria-label="Menu">☰</button>
+    <nav class="nav-links">
+      <a href="index.html">About</a>
+      <a href="research.html">Research</a>
+      <a href="automekin.html" class="active">AutoMeKin</a>
+      <a href="teaching.html">Teaching</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="page-head">
+  <canvas id="network"></canvas>
+  <div class="inner">
+    <div class="eyebrow reveal">Open-source software</div>
+    <h1 class="reveal d1"><span class="grad-text">AutoMeKin</span></h1>
+    <p class="reveal d2">Automated Mechanisms and Kinetics. An open-source program that discovers chemical reaction mechanisms and simulates their kinetics at the conditions of interest.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:60px">
+  <div class="inner">
+    <div class="buttons reveal">
+      <a class="btn btn-primary" href="https://github.com/ComputationalChem-USC/AutoMeKin-X" target="_blank" rel="noopener">AutoMeKin-X on GitHub <span class="arrow">→</span></a>
+      <a class="btn btn-ghost" href="https://computationalchem-usc.github.io/AutoMeKin-X/" target="_blank" rel="noopener">Documentation</a>
+    </div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="inner">
+    <div class="kicker reveal">How it works</div>
+    <h2 class="section-title reveal d1">Three steps, fully automated</h2>
+    <p class="section-lead reveal d2">Originally designed to find transition states from reactive molecular dynamics,
+    AutoMeKin has grown into a complete pipeline from a single molecule to its kinetics.</p>
+    <div class="pipeline">
+      <div class="card reveal"><div class="step-num">STEP 01</div><h3>Exploration</h3>
+        <p>Reactive molecular dynamics simulations and chemical-knowledge-based algorithms search the potential energy surface for transition states.</p></div>
+      <div class="pipe-arrow reveal d1">→</div>
+      <div class="card reveal d1"><div class="step-num">STEP 02</div><h3>Reaction network</h3>
+        <p>Graph theory algorithms connect minima and transition states into the full reaction network.</p></div>
+      <div class="pipe-arrow reveal d2">→</div>
+      <div class="card reveal d2"><div class="step-num">STEP 03</div><h3>Kinetics</h3>
+        <p>Kinetic simulations reveal which channels dominate under the conditions of interest.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="inner bio">
+    <div class="reveal">
+      <div class="kicker">What's new</div>
+      <h2 class="section-title">Machine learning <span class="grad-text">inside the loop</span></h2>
+    </div>
+    <div class="reveal d1">
+      <p><strong>AutoMeKin-X</strong> is the new generation of the program. It brings foundation machine-learning
+      interatomic potentials such as <strong>UMA</strong> and <strong>MACE</strong> into both the low-level exploration
+      and the refinement stages, providing near-DFT accuracy at a fraction of the cost.</p>
+      <p>Switching to an ML potential takes a single keyword in the input file:</p>
+      <div class="code"><span class="c"># low-level exploration with a foundation ML potential</span><br>
+<span class="k">LowLevel</span> <span class="v">mlip uma</span><br>
+<span class="c"># or</span><br>
+<span class="k">LowLevel</span> <span class="v">mlip mace</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="inner">
+    <div class="kicker reveal">Key references</div>
+    <h2 class="section-title reveal d1">Read the papers</h2>
+    <ol class="refs reveal d2">
+      <li><strong>AutoMeKin2021: An open-source program for automated reaction discovery</strong>J. Comput. Chem. 42, 2036–2048 (2021)</li>
+      <li><strong>tsscds2018: A code for automated discovery of chemical reaction mechanisms and solving the kinetics</strong>J. Comput. Chem. 39, 1922–1930 (2018)</li>
+      <li><strong>An automated method to find transition states using chemical dynamics simulations</strong>J. Comput. Chem. (2015)</li>
+    </ol>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="inner">
+    <div>© <span id="year">2026</span> Emilio Martínez-Núñez · Universidade de Santiago de Compostela</div>
+    <div class="links">
+      <a href="https://github.com/emartineznunez" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://orcid.org/0000-0001-6221-4977" target="_blank" rel="noopener">ORCID</a>
+      <a href="mailto:emilio.nunez@usc.gal">Email</a>
+    </div>
+  </div>
+</footer>
+<script src="main.js"></script>
+</body>
+</html>
