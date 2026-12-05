@@ -509,25 +509,3 @@ a.news-item:hover .news-arrow { color: var(--cyan); transform: translate(3px, -3
   .lang-switch { margin-left: auto; order: 1; }
 }
 
-/* ---------- Citations panel (Google Scholar) ---------- */
-.cites { margin-top: 72px; }
-.cites-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
-.cites-head h3 { font-size: 24px; }
-.cites-head a { font-size: 14px; font-weight: 600; }
-.cites-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 16px; }
-.cites-kpi { background: var(--panel); border: 1px solid var(--panel-border); border-radius: 14px; padding: 18px 20px; }
-.cites-kpi.main { border-color: rgba(56,189,248,0.4); }
-.cites-kpi .l { font-size: 13px; color: var(--muted); }
-.cites-kpi .v { font-family: "Space Grotesk", sans-serif; font-size: 36px; font-weight: 600; line-height: 1.1; margin-top: 4px; font-variant-numeric: tabular-nums; }
-.cites-kpi.main .v { color: var(--cyan); }
-.cites-kpi .s { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
-.cites-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
-.cites-chips span { font-size: 13px; color: var(--muted); padding: 6px 14px; border-radius: 999px; background: var(--panel); border: 1px solid var(--panel-border); }
-.cites-chips b { color: var(--ink); font-weight: 600; }
-.cites-panel { background: var(--panel); border: 1px solid var(--panel-border); border-radius: var(--radius); padding: 20px 20px 8px; margin-bottom: 16px; }
-.cites-panel h4 { margin: 0; font-size: 15px; font-weight: 600; }
-.cites-panel p { margin: 0; font-size: 13px; color: var(--muted); }
-#cites-bars { height: 380px; }
-#cites-cumul { height: 210px; }
-.cites-note { font-size: 12px; color: var(--muted); text-align: right; }
-@media (max-width: 860px) { .cites-kpis { grid-template-columns: repeat(2, 1fr); } #cites-bars { height: 300px; } }
