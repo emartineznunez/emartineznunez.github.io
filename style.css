@@ -496,3 +496,15 @@ a.news-item:hover .news-arrow { color: var(--cyan); transform: translate(3px, -3
 @media (max-width: 420px) {
   .brand { font-size: 0; gap: 0; }
 }
+
+/* ---------- Collapsed menu below 1080px (7 menu items + language switch) ---------- */
+@media (max-width: 1080px) {
+  .nav-toggle { display: block; order: 2; }
+  .nav-links {
+    display: none; position: absolute; top: 100%; left: 0; right: 0; margin-left: 0;
+    flex-direction: column; padding: 14px 20px 20px; gap: 4px;
+    background: #070b16; border-bottom: 1px solid var(--panel-border); z-index: 60;
+  }
+  .nav-links.open { display: flex; }
+  .lang-switch { margin-left: auto; order: 1; }
+}

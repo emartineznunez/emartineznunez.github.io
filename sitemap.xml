@@ -121,6 +121,30 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://emartineznunez.github.io/teaching.html"/>
   </url>
   <url>
+    <loc>https://emartineznunez.github.io/join.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://emartineznunez.github.io/join.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://emartineznunez.github.io/es/join.html"/>
+    <xhtml:link rel="alternate" hreflang="gl" href="https://emartineznunez.github.io/gl/join.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://emartineznunez.github.io/join.html"/>
+  </url>
+  <url>
+    <loc>https://emartineznunez.github.io/es/join.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://emartineznunez.github.io/join.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://emartineznunez.github.io/es/join.html"/>
+    <xhtml:link rel="alternate" hreflang="gl" href="https://emartineznunez.github.io/gl/join.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://emartineznunez.github.io/join.html"/>
+  </url>
+  <url>
+    <loc>https://emartineznunez.github.io/gl/join.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://emartineznunez.github.io/join.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://emartineznunez.github.io/es/join.html"/>
+    <xhtml:link rel="alternate" hreflang="gl" href="https://emartineznunez.github.io/gl/join.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://emartineznunez.github.io/join.html"/>
+  </url>
+  <url>
     <loc>https://emartineznunez.github.io/contact.html</loc>
     <lastmod>2026-12-05</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://emartineznunez.github.io/contact.html"/>
