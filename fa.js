@@ -130,7 +130,7 @@
   const cv = document.getElementById('fa-mol');
   const ctx = cv.getContext('2d');
   const RAD = { H: 0.31, C: 0.76, O: 0.66 };
-  const COL = { H: ['#e5e7eb'], C: ['#64748b'], O: ['#ef4444'] };
+  const COL = { H: ['#e7e5e4'], C: ['#78716c'], O: ['#ef4444'] };
   const SIZE = { H: 0.26, C: 0.42, O: 0.40 };
   let cur = null, center = [0, 0, 0], amp = 0, scale = 60;
 
@@ -199,11 +199,11 @@
         const nx = -(y2 - y1), ny = x2 - x1, nl = Math.hypot(nx, ny) || 1;
         for (let k = 0; k < multi; k++) {
           const off = multi === 2 ? (k - 0.5) * 0.11 * scale : 0;
-          ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 0.11 * scale; ctx.setLineDash([]);
+          ctx.strokeStyle = '#a8a29e'; ctx.lineWidth = 0.11 * scale; ctx.setLineDash([]);
           ctx.beginPath(); ctx.moveTo(x1 + nx / nl * off, y1 + ny / nl * off); ctx.lineTo(x2 + nx / nl * off, y2 + ny / nl * off); ctx.stroke();
         }
       } else {
-        ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 0.07 * scale; ctx.setLineDash([0.12 * scale, 0.12 * scale]);
+        ctx.strokeStyle = '#fef3c7'; ctx.lineWidth = 0.07 * scale; ctx.setLineDash([0.12 * scale, 0.12 * scale]);
         ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); ctx.setLineDash([]);
       }
     }
@@ -238,7 +238,7 @@
     }
     const xt = kel('text', { x: (KW + L) / 2, y: KH - 6, 'text-anchor': 'middle', class: 'fa-tick' }); xt.textContent = L.time;
     const yt = kel('text', { x: 12, y: (KH - B) / 2, transform: `rotate(-90 12 ${(KH - B) / 2})`, 'text-anchor': 'middle', class: 'fa-tick' }); yt.textContent = L.pop;
-    const series = [[1, '#2dd4bf'], [2, '#a78bfa'], [3, '#fbbf24']];
+    const series = [[1, '#fb923c'], [2, '#d4a373'], [3, '#fef3c7']];
     const paths = [];
     for (const [col, color] of series) {
       const pts = D.kin.filter((r) => r[0] > 0).map((r) => `${lx(Math.max(r[0], 1e-4)).toFixed(1)},${ly(r[col] / 1000).toFixed(1)}`);
