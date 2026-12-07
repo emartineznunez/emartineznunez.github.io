@@ -86,7 +86,7 @@
     const k = isHero ? 1 : 0.8;
     LEVELS.forEach((L) => {
       const depth = Math.min(1, Math.max(0, -L));
-      ctx.strokeStyle = `rgba(245,158,11,${((0.07 + 0.38 * depth) * k).toFixed(3)})`;
+      ctx.strokeStyle = `rgba(15,118,110,${((0.08 + 0.42 * depth) * k).toFixed(3)})`;
       ctx.beginPath();
       for (let j = 0; j < ny - 1; j++) for (let i = 0; i < nx - 1; i++) {
         const a = val[j * nx + i], b = val[j * nx + i + 1], c = val[(j + 1) * nx + i + 1], d = val[(j + 1) * nx + i];
@@ -112,7 +112,7 @@
     // a system crossing the saddle from one well to the other
     const p = (Math.sin(t * 0.5) + 1) / 2;
     const q = toScreen(f, -0.45 + 0.85 * p, -0.1 + 0.25 * p);
-    ctx.fillStyle = 'rgba(254,243,199,0.95)';
+    ctx.fillStyle = 'rgba(234,88,12,0.95)';
     ctx.beginPath(); ctx.arc(q[0], q[1], 4.5, 0, Math.PI * 2); ctx.fill();
   }
 
